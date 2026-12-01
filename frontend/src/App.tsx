@@ -17,7 +17,7 @@ const isLocal =
   window.location.hostname === '127.0.0.1';
 
 const API_BASE_URL = (
-  isLocal ? 'http://localhost:8080' : 'https://todo-backend-abdhai-smoky.vercel.app'
+  isLocal ? 'http://localhost:8080' : 'https://actions-fareeha-backend.vercel.app/'
 ).replace(/\/+$/, '');
 
 async function api<T>(path = '', options?: RequestInit): Promise<T> {
