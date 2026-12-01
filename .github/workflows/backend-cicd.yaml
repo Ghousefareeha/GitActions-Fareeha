@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["backend/**", ".github/workflows/backend-cicd.yaml"]
   push:
-    branches: [main]
+    branches: [master]
     paths: ["backend/**", ".github/workflows/backend-cicd.yaml"]
   workflow_dispatch:
 
@@ -40,6 +40,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+      - run: chmod +x mvnw
       - run: ./mvnw -B dependency:go-offline
       - run: ./mvnw -B verify
       - name: Build and validate Docker image
@@ -47,11 +48,11 @@ jobs:
 
   deploy:
     needs: build-test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BACKEND_PROJECT_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_BACKEND }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
