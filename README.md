@@ -27,8 +27,7 @@ A full-stack Todo application: create, edit, complete, search, filter and delete
 │   ├── Dockerfile
 │   ├── .dockerignore
 │   └── vercel.json
-├── compose.yaml                  # frontend + backend + PostgreSQL
-├── .env.example                  # template for local environment variables
+├── compose.yaml                  # frontend + backend + PostgreSQL                 
 └── README.md
 ```
 
