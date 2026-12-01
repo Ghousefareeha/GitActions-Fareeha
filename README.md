@@ -118,12 +118,12 @@ GitHub Actions is therefore the only deployment path.
 
 | Event                        | Frontend pipeline                  | Backend pipeline                   |
 | ---------------------------- | ---------------------------------- | ---------------------------------- |
-| Pull request to `main`       | CI and Docker validation only      | CI and Docker validation only      |
-| Push / merge to `main`       | CI, Docker validation, then deploy | CI, Docker validation, then deploy |
-| Manual (`workflow_dispatch`) | Runs; deploys only from `main`     | Runs; deploys only from `main`     |
+| Pull request to `master`       | CI and Docker validation only      | CI and Docker validation only      |
+| Push / merge to `master`       | CI, Docker validation, then deploy | CI, Docker validation, then deploy |
+| Manual (`workflow_dispatch`) | Runs; deploys only from `master`     | Runs; deploys only from `master`     |
 
 - **Path filtering:** the frontend workflow runs only for changes under `frontend/**` (or its own workflow file). The backend workflow runs only for `backend/**` (or its own workflow file).
-- **Gates:** the deploy job uses `needs:` on the CI and Docker jobs and an `if: github.ref == 'refs/heads/main'` condition, so a failed build or test never deploys and pull requests never deploy.
+- **Gates:** the deploy job uses `needs:` on the CI and Docker jobs and an `if: github.ref == 'refs/heads/master'` condition, so a failed build or test never deploys and pull requests never deploy.
 - **Concurrency:** a concurrency group per workflow cancels superseded runs on the same ref.
 - **Caching:** npm cache (frontend) and Maven cache (backend) via the setup actions.
 - **Persistence:** the production database is external (Neon), so data survives redeployments.
@@ -166,8 +166,8 @@ GitHub Actions is therefore the only deployment path.
 | ---------------------------- | ---------------------------- |
 | `VERCEL_TOKEN`               | Vercel access token          |
 | `VERCEL_ORG_ID`              | Vercel team / account ID     |
-| `VERCEL_FRONTEND_PROJECT_ID` | Frontend Vercel project ID   |
-| `VERCEL_BACKEND_PROJECT_ID`  | Backend Vercel project ID    |
+| `VERCEL_FRONTEND` | Frontend Vercel project ID   |
+| `VERCEL_BACKEND`  | Backend Vercel project ID    |
 
 No credentials are stored in the repository.
 
