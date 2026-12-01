@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["frontend/**", ".github/workflows/frontend-cicd.yaml"]
   push:
-    branches: [main]
+    branches: [master]
     paths: ["frontend/**", ".github/workflows/frontend-cicd.yaml"]
   workflow_dispatch:
 
