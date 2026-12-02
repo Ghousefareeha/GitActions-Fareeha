@@ -2,6 +2,7 @@ name: Frontend CI/CD
 
 on:
   pull_request:
+    branches: [master]
     paths: ["frontend/**", ".github/workflows/frontend-cicd.yaml"]
   push:
     branches: [master]
